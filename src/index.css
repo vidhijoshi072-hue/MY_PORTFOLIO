@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Only apply hide cursor on devices that support hover (desktops) */
+  @media (hover: hover) and (pointer: fine) {
+    html, a, button, input, textarea, select {
+      cursor: none !important;
+    }
+  }
+
+  body {
+    @apply bg-space-bg text-slate-100 overflow-x-hidden font-sans antialiased;
+    min-height: 100vh;
+  }
+
+  /* Custom Premium Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #030014;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(139, 92, 246, 0.2);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(139, 92, 246, 0.5);
+  }
+}
+
+@layer components {
+  /* Glassmorphism custom classes */
+  .glass-card {
+    @apply bg-space-card backdrop-blur-lg border border-space-border transition-all duration-300;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  }
+
+  .glass-card:hover {
+    @apply border-purple-500/20;
+    box-shadow: 0 8px 32px 0 rgba(139, 92, 246, 0.05);
+  }
+
+  .glass-navbar {
+    @apply bg-space-bg/60 backdrop-blur-xl border-b border-space-border;
+  }
+
+  /* High performance glowing text effects */
+  .text-glow-purple {
+    text-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
+  }
+  
+  .text-glow-teal {
+    text-shadow: 0 0 15px rgba(20, 184, 166, 0.4);
+  }
+
+  .text-glow-pink {
+    text-shadow: 0 0 15px rgba(236, 72, 153, 0.4);
+  }
+  
+  /* Cosmic Background Mesh Grid Grid */
+  .bg-grid-pattern {
+    background-size: 50px 50px;
+    background-image: 
+      linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  }
+
+  /* Skill progress glow animation */
+  .progress-glow {
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.6);
+  }
+}
+
+/* Custom Scroll Lock when loading screen is open */
+.overflow-hidden {
+  overflow: hidden !important;
+}
+
+/* Selection */
+::selection {
+  background: rgba(139, 92, 246, 0.3);
+  color: #fff;
+}
